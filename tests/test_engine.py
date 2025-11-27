@@ -1,9 +1,11 @@
 """
 Tests for StoryDownloader Engine
 """
-import pytest
+
 import sys
 from pathlib import Path
+
+import pytest
 
 # Add Engine to path
 sys.path.insert(0, str(Path(__file__).parent.parent / "Engine"))
@@ -33,7 +35,7 @@ class TestEngineImports:
     def test_import_basic(self):
         """Test basic Python syntax of engine files"""
         engine_dir = Path(__file__).parent.parent / "Engine"
-        
+
         python_files = [
             "engine.py",
             "youtube_story_creator.py",
@@ -42,15 +44,15 @@ class TestEngineImports:
             "asset_library.py",
             "youtube_scheduler.py",
         ]
-        
+
         for filename in python_files:
             filepath = engine_dir / filename
             if filepath.exists():
-                with open(filepath, 'r', encoding='utf-8') as f:
+                with open(filepath, encoding="utf-8") as f:
                     source = f.read()
                 # Check syntax is valid
                 try:
-                    compile(source, filename, 'exec')
+                    compile(source, filename, "exec")
                 except SyntaxError as e:
                     pytest.fail(f"Syntax error in {filename}: {e}")
 
@@ -62,6 +64,7 @@ class TestDefaultTopics:
         """Ensure default topics are defined"""
         try:
             from batch_video_producer import DEFAULT_NATIVE_AMERICAN_TOPICS
+
             assert len(DEFAULT_NATIVE_AMERICAN_TOPICS) > 0
             assert "Cherokee" in str(DEFAULT_NATIVE_AMERICAN_TOPICS)
         except ImportError:
@@ -74,10 +77,10 @@ class TestSecurity:
     def test_no_hardcoded_keys_in_example(self):
         """Ensure .env.local.example has no real API keys"""
         env_example = Path(__file__).parent.parent / ".env.local.example"
-        
+
         if env_example.exists():
             content = env_example.read_text()
-            
+
             # Check for common API key patterns that would indicate real keys
             suspicious_patterns = [
                 "sk-proj-",  # Real OpenAI key prefix
@@ -86,17 +89,21 @@ class TestSecurity:
                 "ghp_",  # Real GitHub token
                 "hf_",  # Real HuggingFace token (if followed by many chars)
             ]
-            
+
             for pattern in suspicious_patterns:
                 # Allow placeholders like "sk-your-key" but not real patterns
-                if pattern in content and "your" not in content[content.find(pattern):content.find(pattern)+50].lower():
+                if (
+                    pattern in content
+                    and "your"
+                    not in content[content.find(pattern) : content.find(pattern) + 50].lower()
+                ):
                     # Could be a real key
                     pass  # For now just check existence
 
     def test_gitignore_excludes_env(self):
         """Ensure .gitignore excludes .env.local"""
         gitignore = Path(__file__).parent.parent / ".gitignore"
-        
+
         if gitignore.exists():
             content = gitignore.read_text()
             assert ".env.local" in content, ".gitignore should exclude .env.local"
