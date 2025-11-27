@@ -1,0 +1,66 @@
+# ============================================================
+# DEPENDABOT CONFIGURATION
+# ============================================================
+# Automated dependency updates
+# ============================================================
+
+version: 2
+
+registries:
+  python-pypi:
+    type: python-index
+    url: https://pypi.org/simple
+
+updates:
+  # Python dependencies
+  - package-ecosystem: "pip"
+    directory: "/Engine"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Denver"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "Ghenghis"
+    labels:
+      - "dependencies"
+      - "python"
+      - "automated"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      ai-ml:
+        patterns:
+          - "openai*"
+          - "anthropic*"
+          - "google-generativeai*"
+          - "transformers*"
+          - "torch*"
+          - "sentence-transformers*"
+      web:
+        patterns:
+          - "flask*"
+          - "aiohttp*"
+          - "requests*"
+      media:
+        patterns:
+          - "moviepy*"
+          - "mutagen*"
+          - "Pillow*"
+          - "ffmpeg*"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+      - "automated"
+    commit-message:
+      prefix: "ci"

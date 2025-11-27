@@ -1,0 +1,118 @@
+name: Bug Report
+description: Report a bug or issue with StoryDownloader
+title: "[BUG]: "
+labels: ["bug", "triage"]
+assignees:
+  - Ghenghis
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out the form below.
+        
+  - type: checkboxes
+    id: existing
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: I have searched existing issues and this bug has not been reported
+          required: true
+        - label: I am using the latest version
+          required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which component is affected?
+      options:
+        - YouTube Story Creator
+        - Batch Video Producer
+        - Web Dashboard
+        - YouTube Scheduler
+        - Asset Library
+        - AI Search Engine
+        - Content Discovery Engine
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear description of what the bug is
+      placeholder: "When I try to... it does... instead of..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Steps to reproduce the behavior
+      placeholder: |
+        1. Run command '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Logs
+      description: Paste any relevant error messages or logs
+      render: shell
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS
+        - Linux (Ubuntu)
+        - Linux (Other)
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python Version
+      placeholder: "3.11.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: gpu
+    attributes:
+      label: GPU (if applicable)
+      options:
+        - NVIDIA RTX 4090
+        - NVIDIA RTX 4080
+        - NVIDIA RTX 3090 Ti
+        - NVIDIA RTX 3090
+        - NVIDIA RTX 3080
+        - NVIDIA RTX 3070
+        - NVIDIA RTX 3060
+        - AMD GPU
+        - No GPU / CPU only
+        - Other
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Any other context about the problem

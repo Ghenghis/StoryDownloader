@@ -1,0 +1,32 @@
+# ============================================================
+# CODEOWNERS - Automatic PR Review Assignment
+# ============================================================
+# Users/teams automatically requested for review when someone
+# opens a pull request that modifies code they own.
+# ============================================================
+
+# Global owners - review all PRs
+*                           @Ghenghis
+
+# Engine code
+/Engine/                    @Ghenghis
+
+# Video production
+/Engine/youtube_*.py        @Ghenghis
+/Engine/batch_*.py          @Ghenghis
+
+# Content discovery
+/Engine/engine.py           @Ghenghis
+/Engine/ai_search*.py       @Ghenghis
+
+# Web dashboard
+/Engine/web_dashboard.py    @Ghenghis
+
+# Configuration
+/.github/                   @Ghenghis
+*.yml                       @Ghenghis
+*.yaml                      @Ghenghis
+
+# Documentation
+*.md                        @Ghenghis
+/docs/                      @Ghenghis

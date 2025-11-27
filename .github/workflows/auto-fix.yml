@@ -1,0 +1,72 @@
+# ============================================================
+# AUTO-FIX WORKFLOW
+# ============================================================
+# Automatically fixes code style issues and commits them
+# ============================================================
+
+name: Auto Fix
+
+on:
+  push:
+    branches: [develop, 'feature/*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-fix:
+    name: Auto Fix Code Issues
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]') && !contains(github.event.head_commit.message, '[auto-fix]')"
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install tools
+        run: |
+          pip install black isort ruff autoflake
+
+      - name: Fix imports with isort
+        run: |
+          isort . --profile black --skip-gitignore || true
+
+      - name: Fix formatting with Black
+        run: |
+          black . --target-version py311 || true
+
+      - name: Remove unused imports with autoflake
+        run: |
+          autoflake --in-place --remove-all-unused-imports --remove-unused-variables --recursive . || true
+
+      - name: Fix common issues with Ruff
+        run: |
+          ruff check . --fix --unsafe-fixes || true
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Commit fixes
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -A
+          git commit -m "style: auto-fix code formatting [auto-fix]" || true
+          git push || true

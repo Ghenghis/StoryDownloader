@@ -1,0 +1,592 @@
+<Window x:Class="StoryDownloader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Story Extraction System - Enterprise Content Acquisition Platform" 
+        Height="900" Width="1600" 
+        MinHeight="700" MinWidth="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PrimaryBackground}">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBackground}" Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="STORY EXTRACTION SYSTEM" 
+                               FontSize="22" 
+                               FontWeight="Bold" 
+                               Foreground="{StaticResource PrimaryText}"/>
+                    <TextBlock Text="Enterprise Content Acquisition Platform | 56+ File Types | 1.5TB Storage | G:\ Drive" 
+                               FontSize="12" 
+                               Foreground="{StaticResource SecondaryText}"/>
+                </StackPanel>
+                
+                <!-- Agent Status Panel -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#28a745" CornerRadius="4" Padding="8,4" Margin="5,0">
+                        <TextBlock Text="AGENTS: ACTIVE" Foreground="White" FontWeight="Bold" FontSize="10"/>
+                    </Border>
+                    <Border Background="#007acc" CornerRadius="4" Padding="8,4" Margin="5,0">
+                        <TextBlock Text="{Binding ActiveSourceCount, StringFormat='SOURCES: {0}'}" Foreground="White" FontWeight="Bold" FontSize="10"/>
+                    </Border>
+                    <Border Background="#6c757d" CornerRadius="4" Padding="8,4" Margin="5,0">
+                        <TextBlock Text="{Binding StorageUsed, StringFormat='STORAGE: {0}'}" Foreground="White" FontWeight="Bold" FontSize="10"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <TabControl Grid.Row="1" 
+                    Style="{StaticResource ModernTabControl}"
+                    SelectedIndex="{Binding SelectedTabIndex}">
+            
+            <!-- Search & Download Tab -->
+            <TabItem Header="Search &amp; Download" 
+                     Style="{StaticResource ModernTabItem}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Search Configuration -->
+                    <GroupBox Grid.Row="0" 
+                              Header="EXTRACTION CONFIGURATION" 
+                              Background="{StaticResource AccentBackground}"
+                              Foreground="{StaticResource PrimaryText}"
+                              Margin="10"
+                              Padding="15">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Query Input -->
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,0">
+                                <Label Content="Search Query:" 
+                                       Foreground="{StaticResource PrimaryText}"
+                                       FontWeight="Bold"/>
+                                <TextBox Text="{Binding SearchQuery}" 
+                                         Height="35" 
+                                         FontSize="14"
+                                         VerticalContentAlignment="Center"
+                                         Background="#444"
+                                         Foreground="{StaticResource PrimaryText}"
+                                         BorderBrush="#666"/>
+                            </StackPanel>
+
+                            <!-- Topic Input -->
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="5,0">
+                                <Label Content="Topic/Category:" 
+                                       Foreground="{StaticResource PrimaryText}"
+                                       FontWeight="Bold"/>
+                                <TextBox Text="{Binding Topic}" 
+                                         Height="35" 
+                                         FontSize="14"
+                                         VerticalContentAlignment="Center"
+                                         Background="#444"
+                                         Foreground="{StaticResource PrimaryText}"
+                                         BorderBrush="#666"/>
+                            </StackPanel>
+
+                            <!-- Output Directory -->
+                            <StackPanel Grid.Row="0" Grid.Column="2" Margin="10,0,0,0">
+                                <Label Content="Output Directory (G:\):" 
+                                       Foreground="{StaticResource PrimaryText}"
+                                       FontWeight="Bold"/>
+                                <TextBox Text="{Binding OutputDirectory}" 
+                                         Height="35" 
+                                         FontSize="14"
+                                         VerticalContentAlignment="Center"
+                                         Background="#444"
+                                         Foreground="{StaticResource PrimaryText}"
+                                         BorderBrush="#666"/>
+                            </StackPanel>
+
+                            <!-- PRIMARY SOURCES - Row 1 -->
+                            <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,10,0,0">
+                                <Label Content="PRIMARY SOURCES (Archives and Libraries):" 
+                                       Foreground="{StaticResource PrimaryText}"
+                                       FontWeight="Bold"/>
+                                <WrapPanel>
+                                    <CheckBox Content="Internet Archive" IsChecked="{Binding UseInternetArchive}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Project Gutenberg" IsChecked="{Binding UseProjectGutenberg}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Open Library" IsChecked="{Binding UseOpenLibrary}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="LibriVox (Audio)" IsChecked="{Binding UseLibriVox}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Standard Ebooks" IsChecked="{Binding UseStandardEbooks}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Library of Congress" IsChecked="{Binding UseLOC}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Faded Page" IsChecked="{Binding UseFadedPage}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="ManyBooks" IsChecked="{Binding UseManyBooks}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                </WrapPanel>
+                            </StackPanel>
+
+                            <!-- AI/ML SOURCES - Row 2 -->
+                            <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,10,0,0">
+                                <Label Content="AI/ML SOURCES (Datasets and Models):" 
+                                       Foreground="{StaticResource PrimaryText}"
+                                       FontWeight="Bold"/>
+                                <WrapPanel>
+                                    <CheckBox Content="HuggingFace" IsChecked="{Binding UseHuggingFace}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Kaggle Datasets" IsChecked="{Binding UseKaggle}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Common Crawl" IsChecked="{Binding UseCommonCrawl}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="GitHub" IsChecked="{Binding UseGitHub}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="GitLab" IsChecked="{Binding UseGitLab}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="arXiv" IsChecked="{Binding UseArXiv}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Semantic Scholar" IsChecked="{Binding UseSemanticScholar}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Data.gov" IsChecked="{Binding UseDataGov}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                </WrapPanel>
+                            </StackPanel>
+
+                            <!-- AUTOMATION CONTROLS - Row 3 -->
+                            <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,10,0,0">
+                                <Label Content="AGENT AUTOMATION:" 
+                                       Foreground="{StaticResource PrimaryText}"
+                                       FontWeight="Bold"/>
+                                <WrapPanel>
+                                    <CheckBox Content="Enable AI Agents" IsChecked="{Binding EnableAgents}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Auto-Extract All Sources" IsChecked="{Binding AutoExtractAll}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Brute Force Mode" IsChecked="{Binding BruteForceMode}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Deep Scrape" IsChecked="{Binding DeepScrape}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Auto-Organize" IsChecked="{Binding AutoOrganize}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Deduplicate" IsChecked="{Binding Deduplicate}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Parallel Downloads" IsChecked="{Binding ParallelDownloads}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                    <CheckBox Content="Resume Failed" IsChecked="{Binding ResumeFailed}" Foreground="{StaticResource PrimaryText}" Margin="0,0,20,5"/>
+                                </WrapPanel>
+                            </StackPanel>
+
+                            <!-- Action Buttons and Status - Row 4 -->
+                            <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,15,0,0">
+                                <Button Content="SEARCH" Command="{Binding SearchCommand}" Style="{StaticResource PrimaryButton}" Height="40" Width="120" Margin="0,0,10,0"/>
+                                <Button Content="EXTRACT ALL" Command="{Binding ExtractAllCommand}" Style="{StaticResource SuccessButton}" Height="40" Width="140" Margin="0,0,10,0"/>
+                                <Button Content="BRUTE FORCE" Command="{Binding BruteForceCommand}" Style="{StaticResource DangerButton}" Height="40" Width="140" Margin="0,0,10,0"/>
+                                <Button Content="STOP" Command="{Binding StopCommand}" Background="#6c757d" Foreground="White" Height="40" Width="80" Margin="0,0,20,0"/>
+                                
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Status: " Foreground="{StaticResource SecondaryText}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding SearchStatus}" Foreground="{StaticResource PrimaryText}" FontWeight="Bold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </GroupBox>
+
+                    <!-- Results List -->
+                    <GroupBox Grid.Row="1" 
+                              Header="Search Results" 
+                              Background="{StaticResource AccentBackground}"
+                              Foreground="{StaticResource PrimaryText}"
+                              Margin="10">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Results Summary -->
+                            <TextBlock Grid.Row="0" 
+                                       Text="{Binding ResultsSummary}" 
+                                       Foreground="{StaticResource SecondaryText}"
+                                       Margin="5"
+                                       FontWeight="Bold"/>
+
+                            <!-- Results ListView -->
+                            <ListView Grid.Row="1" 
+                                      ItemsSource="{Binding SearchResults}"
+                                      SelectedItem="{Binding SelectedStory}"
+                                      Style="{StaticResource ModernListView}">
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Header="Title" Width="350" 
+                                                      DisplayMemberBinding="{Binding Title}"/>
+                                        <GridViewColumn Header="Author" Width="180" 
+                                                      DisplayMemberBinding="{Binding Author}"/>
+                                        <GridViewColumn Header="Source" Width="140" 
+                                                      DisplayMemberBinding="{Binding Source}"/>
+                                        <GridViewColumn Header="Format" Width="80" 
+                                                      DisplayMemberBinding="{Binding Format}"/>
+                                        <GridViewColumn Header="Size" Width="80" 
+                                                      DisplayMemberBinding="{Binding Size}"/>
+                                        <GridViewColumn Header="Words" Width="80" 
+                                                      DisplayMemberBinding="{Binding WordCount}"/>
+                                        <GridViewColumn Header="Chapters" Width="80" 
+                                                      DisplayMemberBinding="{Binding ChapterCount}"/>
+                                        <GridViewColumn Header="Download" Width="60">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="Download" 
+                                                            Command="{Binding DataContext.DownloadSingleCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource PrimaryButton}"
+                                                            Padding="8,4"
+                                                            FontSize="12"/>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                        </Grid>
+                    </GroupBox>
+
+                    <!-- Download Controls -->
+                    <GroupBox Grid.Row="2" 
+                              Header="Download Options" 
+                              Background="{StaticResource AccentBackground}"
+                              Foreground="{StaticResource PrimaryText}"
+                              Margin="10">
+                        <StackPanel Orientation="Horizontal" Margin="10">
+                            <Button Content="Select All" 
+                                    Command="{Binding SelectAllCommand}"
+                                    Style="{StaticResource PrimaryButton}"
+                                    Width="120"
+                                    Height="40"
+                                    Margin="0,0,15,0"/>
+                            <Button Content="Download Selected" 
+                                    Command="{Binding DownloadSelectedCommand}"
+                                    Style="{StaticResource SuccessButton}"
+                                    Width="180"
+                                    Height="40"
+                                    Margin="0,0,15,0"/>
+                            <Button Content="Download All" 
+                                    Command="{Binding DownloadAllCommand}"
+                                    Style="{StaticResource DangerButton}"
+                                    Width="150"
+                                    Height="40"/>
+                            
+                            <!-- Download Progress -->
+                            <StackPanel Margin="30,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Overall Progress:" 
+                                           Foreground="{StaticResource SecondaryText}"/>
+                                <ProgressBar Value="{Binding OverallDownloadProgress}" 
+                                             Maximum="100"
+                                             Style="{StaticResource ModernProgressBar}"
+                                             Width="200"
+                                             Margin="0,5,0,0"/>
+                                <TextBlock Text="{Binding OverallDownloadStatus}" 
+                                           Foreground="{StaticResource PrimaryText}"
+                                           FontSize="12"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!-- Organization Tab -->
+            <TabItem Header="Organization" 
+                     Style="{StaticResource ModernTabItem}">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Organization Info -->
+                    <Border Grid.Row="0" 
+                            Background="{StaticResource AccentBackground}"
+                            CornerRadius="8"
+                            Padding="20"
+                            Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Extreme File Organization System" 
+                                       FontSize="18" 
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource PrimaryText}"/>
+                            <TextBlock Text="Structure: Downloads/{Topic}/{FileType}/ for single files, Downloads/{Topic}/{StoryName}/ for multi-file collections" 
+                                       FontSize="14"
+                                       Foreground="{StaticResource SecondaryText}"
+                                       Margin="0,10,0,0"/>
+                            <TextBlock Text="Total Downloaded: {Binding TotalDownloadedFiles} files ({Binding TotalDownloadedSize} MB)" 
+                                       FontSize="14"
+                                       Foreground="{StaticResource PrimaryText}"
+                                       FontWeight="Bold"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Organization Tree -->
+                    <TreeView Grid.Row="1" 
+                              ItemsSource="{Binding OrganizationTree}"
+                              Background="{StaticResource PrimaryBackground}"
+                              Foreground="{StaticResource PrimaryText}">
+                        <TreeView.ItemTemplate>
+                            <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Icon}" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{Binding Name}"/>
+                                    <TextBlock Text="{Binding Info}" 
+                                               Foreground="{StaticResource SecondaryText}"
+                                               Margin="8,0,0,0"/>
+                                </StackPanel>
+                            </HierarchicalDataTemplate>
+                        </TreeView.ItemTemplate>
+                    </TreeView>
+                </Grid>
+            </TabItem>
+
+            <!-- Statistics Tab -->
+            <TabItem Header="Statistics" 
+                     Style="{StaticResource ModernTabItem}">
+                <ScrollViewer Margin="10">
+                    <StackPanel>
+                        <!-- Statistics Overview -->
+                        <Border Background="{StaticResource AccentBackground}"
+                                CornerRadius="8"
+                                Padding="20"
+                                Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                    <TextBlock Text="Files" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding TotalDownloads}" 
+                                               FontSize="24" 
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource PrimaryText}"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Total Downloads" 
+                                               FontSize="12"
+                                               Foreground="{StaticResource SecondaryText}"
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                    <TextBlock Text="Size" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding TotalSizeMB}" 
+                                               FontSize="24" 
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource PrimaryText}"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Total Size (MB)" 
+                                               FontSize="12"
+                                               Foreground="{StaticResource SecondaryText}"
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                    <TextBlock Text="Topics" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding TopicsDiscovered}" 
+                                               FontSize="24" 
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource PrimaryText}"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Topics Found" 
+                                               FontSize="12"
+                                               Foreground="{StaticResource SecondaryText}"
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                                    <TextBlock Text="Types" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding FileTypesFound}" 
+                                               FontSize="24" 
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource PrimaryText}"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="File Types" 
+                                               FontSize="12"
+                                               Foreground="{StaticResource SecondaryText}"
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Detailed Statistics -->
+                        <Border Background="{StaticResource AccentBackground}"
+                                CornerRadius="8"
+                                Padding="20">
+                            <TextBlock Text="{Binding DetailedStatistics}" 
+                                       FontFamily="Consolas"
+                                       FontSize="12"
+                                       Foreground="{StaticResource PrimaryText}"/>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- AI Configuration Tab -->
+            <TabItem Header="AI Config" Style="{StaticResource ModernTabItem}">
+                <ScrollViewer Margin="10">
+                    <StackPanel>
+                        <!-- Cloud AI Providers -->
+                        <GroupBox Header="CLOUD AI PROVIDERS" Background="{StaticResource AccentBackground}" Foreground="#e0e0e0" Margin="0,0,0,10" Padding="15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                    <CheckBox Content="OpenAI (GPT-4)" IsChecked="{Binding UseOpenAI}" Foreground="#70c0ff" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBlock Text="API Key:" Foreground="#b0b0b0" Margin="0,5,0,2"/>
+                                    <TextBox Text="{Binding OpenAIApiKey}" Background="#2a2a4a" Foreground="#e0e0e0" Height="25"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="1" Margin="5,0">
+                                    <CheckBox Content="Anthropic (Claude)" IsChecked="{Binding UseAnthropic}" Foreground="#d4a574" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBlock Text="API Key:" Foreground="#b0b0b0" Margin="0,5,0,2"/>
+                                    <TextBox Text="{Binding AnthropicApiKey}" Background="#2a2a4a" Foreground="#e0e0e0" Height="25"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="2" Margin="10,0,0,0">
+                                    <CheckBox Content="Google Gemini" IsChecked="{Binding UseGoogleGemini}" Foreground="#7ec8e3" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBlock Text="API Key:" Foreground="#b0b0b0" Margin="0,5,0,2"/>
+                                    <TextBox Text="{Binding GeminiApiKey}" Background="#2a2a4a" Foreground="#e0e0e0" Height="25"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- Local AI Providers -->
+                        <GroupBox Header="LOCAL AI (GPU Accelerated)" Background="{StaticResource AccentBackground}" Foreground="#e0e0e0" Margin="0,0,0,10" Padding="15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                    <CheckBox Content="LM Studio" IsChecked="{Binding UseLmStudio}" Foreground="#50c878" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBlock Text="URL:" Foreground="#b0b0b0" Margin="0,5,0,2"/>
+                                    <TextBox Text="{Binding LmStudioUrl}" Background="#2a2a4a" Foreground="#e0e0e0" Height="25"/>
+                                    <TextBlock Text="Model:" Foreground="#b0b0b0" Margin="0,5,0,2"/>
+                                    <TextBox Text="{Binding LmStudioModel}" Background="#2a2a4a" Foreground="#e0e0e0" Height="25"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                    <CheckBox Content="Ollama" IsChecked="{Binding UseOllama}" Foreground="#50c878" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBlock Text="URL:" Foreground="#b0b0b0" Margin="0,5,0,2"/>
+                                    <TextBox Text="{Binding OllamaUrl}" Background="#2a2a4a" Foreground="#e0e0e0" Height="25"/>
+                                    <TextBlock Text="Model:" Foreground="#b0b0b0" Margin="0,5,0,2"/>
+                                    <TextBox Text="{Binding OllamaModel}" Background="#2a2a4a" Foreground="#e0e0e0" Height="25"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- GPU Configuration -->
+                        <GroupBox Header="GPU CONFIGURATION" Background="{StaticResource AccentBackground}" Foreground="#e0e0e0" Margin="0,0,0,10" Padding="15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Grid.Column="0">
+                                    <CheckBox Content="RTX 3090 Ti (24GB)" IsChecked="{Binding UseGPU0}" Foreground="#00bcd4" FontWeight="Bold"/>
+                                    <ProgressBar Value="{Binding GPU0Usage}" Maximum="100" Height="20" Margin="0,10,10,0" Foreground="#00bcd4"/>
+                                    <TextBlock Text="{Binding GPU0Usage, StringFormat='{}{0:F1}% Usage'}" Foreground="#b0b0b0" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="1">
+                                    <CheckBox Content="RTX 3060 (12GB)" IsChecked="{Binding UseGPU1}" Foreground="#9c27b0" FontWeight="Bold"/>
+                                    <ProgressBar Value="{Binding GPU1Usage}" Maximum="100" Height="20" Margin="5,10" Foreground="#9c27b0"/>
+                                    <TextBlock Text="{Binding GPU1Usage, StringFormat='{}{0:F1}% Usage'}" Foreground="#b0b0b0" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="GPU Mode:" Foreground="#e0e0e0" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <RadioButton Content="Separate (Multi-task)" GroupName="GPUMode" IsChecked="{Binding GPUModeSeparate}" Foreground="#b0b0b0" Margin="0,5"/>
+                                    <RadioButton Content="Combined (Large Models)" GroupName="GPUMode" IsChecked="{Binding GPUModeCombined}" Foreground="#b0b0b0" Margin="0,5"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- Scraping Configuration -->
+                        <GroupBox Header="SCRAPING / STEALTH MODE" Background="{StaticResource AccentBackground}" Foreground="#e0e0e0" Padding="15">
+                            <WrapPanel>
+                                <CheckBox Content="Proxy Rotation" IsChecked="{Binding UseProxy}" Foreground="#b0b0b0" Margin="0,0,20,5"/>
+                                <CheckBox Content="User-Agent Rotation" IsChecked="{Binding RotateUserAgent}" Foreground="#b0b0b0" Margin="0,0,20,5"/>
+                                <CheckBox Content="Respect robots.txt" IsChecked="{Binding RespectRobotsTxt}" Foreground="#b0b0b0" Margin="0,0,20,5"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,20,5">
+                                    <TextBlock Text="Delay (ms):" Foreground="#b0b0b0" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                    <TextBox Text="{Binding RequestDelayMs}" Width="60" Background="#2a2a4a" Foreground="#e0e0e0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,20,5">
+                                    <TextBlock Text="New Source Threshold:" Foreground="#b0b0b0" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                    <TextBox Text="{Binding NewSourceThreshold}" Width="50" Background="#2a2a4a" Foreground="#e0e0e0"/>
+                                </StackPanel>
+                                <CheckBox Content="Auto-Recompile Database" IsChecked="{Binding AutoRecompileDatabase}" Foreground="#ffc107" FontWeight="Bold" Margin="0,0,0,5"/>
+                            </WrapPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- Enhanced Status Bar - Brighter, More Visible -->
+        <Border Grid.Row="2" Background="#1a3a5c" Height="45">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="15,0">
+                    <TextBlock Text="STATUS:" Foreground="#5dade2" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="{Binding CurrentStatus}" Foreground="#ecf0f1" VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <Rectangle Grid.Column="1" Width="1" Fill="#3d5a80" Margin="10,8"/>
+                
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="SPEED:" Foreground="#58d68d" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="{Binding DownloadSpeed}" Foreground="#ecf0f1" VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <Rectangle Grid.Column="3" Width="1" Fill="#3d5a80" Margin="10,8"/>
+                
+                <StackPanel Grid.Column="4" Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="AI:" Foreground="#af7ac5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="{Binding ActiveAIProvider}" Foreground="#ecf0f1" VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <Rectangle Grid.Column="5" Width="1" Fill="#3d5a80" Margin="10,8"/>
+                
+                <StackPanel Grid.Column="6" Orientation="Horizontal" Margin="10,0">
+                    <TextBlock Text="CURRENT:" Foreground="#f4d03f" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="{Binding CurrentDownloadInfo}" Foreground="#ecf0f1" VerticalAlignment="Center" MaxWidth="400" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="7" Orientation="Horizontal" Margin="15,0">
+                    <TextBlock Text="{Binding CurrentTime}" Foreground="#5dade2" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
