@@ -32,9 +32,18 @@ aiosqlite>=0.19.0
 openai>=1.6.0
 anthropic>=0.8.0
 google-generativeai>=0.3.0
+google-genai>=1.0.0                # Veo 3.1 video generation
 huggingface-hub>=0.20.0
 tiktoken>=0.5.2
 transformers>=4.36.0
+
+# === AI VIDEO GENERATION (Sora 2 & Veo 3.1) ===
+# OpenAI Sora 2 - uses openai package above
+# Google Veo 3.1 - uses google-genai package above
+
+# === VOICE SYNTHESIS ===
+elevenlabs>=1.0.0                  # Premium voice cloning
+# kokoro>=0.1.0                    # Local TTS (install separately)
 
 # === CONTENT PROCESSING ===
 beautifulsoup4>=4.12.0

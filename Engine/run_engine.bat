@@ -28,28 +28,37 @@ echo   2. BATCH VIDEO PRODUCER (10-50 videos overnight)
 echo   3. WEB DASHBOARD (Real-time monitoring)
 echo   4. YOUTUBE SCHEDULER (Auto-publish)
 echo.
+echo ============ CLOUD AI FEATURES ===========
+echo   5. CLOUD VIDEO GENERATOR (Sora 2 + Veo 3.1)
+echo   6. TRIBAL VOICE STUDIO (Chief/Elder voices)
+echo   7. REALTIME VOICE SESSION (Live storytelling)
+echo.
 echo ============ CONTENT DISCOVERY ===========
-echo   5. AI SEARCH ENGINE (Multi-API search)
-echo   6. STANDARD ENGINE (Local sources)
-echo   7. MASTER ORCHESTRATOR (All combined)
+echo   8. AI SEARCH ENGINE (Multi-API search)
+echo   9. STANDARD ENGINE (Local sources)
+echo   A. MASTER ORCHESTRATOR (All combined)
 echo.
 echo ============ UTILITIES ===================
-echo   8. ASSET LIBRARY (Manage media files)
-echo   9. INSTALL DEPENDENCIES
+echo   B. ASSET LIBRARY (Manage media files)
+echo   C. INSTALL DEPENDENCIES
 echo   0. EXIT
 echo.
-set /p choice="Enter choice (0-9): "
+set /p choice="Enter choice (0-9,A-C): "
 
 if "%choice%"=="1" goto youtube
 if "%choice%"=="2" goto batch
 if "%choice%"=="3" goto dashboard
 if "%choice%"=="4" goto scheduler
-if "%choice%"=="5" goto ai_search
-if "%choice%"=="6" goto standard
-if "%choice%"=="7" goto master
-if "%choice%"=="8" goto assets
-if "%choice%"=="9" goto install
+if "%choice%"=="5" goto cloud_video
+if "%choice%"=="6" goto tribal_voice
+if "%choice%"=="7" goto realtime_voice
+if "%choice%"=="8" goto ai_search
+if "%choice%"=="9" goto standard
+if /i "%choice%"=="A" goto master
+if /i "%choice%"=="B" goto assets
+if /i "%choice%"=="C" goto install
 if "%choice%"=="0" goto end
+goto end
 
 :youtube
 echo.
@@ -162,6 +171,185 @@ if "%sched_choice%"=="3" (
 )
 if "%sched_choice%"=="4" python youtube_scheduler.py --start
 if "%sched_choice%"=="5" python youtube_scheduler.py --stats
+
+echo.
+pause
+goto end
+
+:cloud_video
+echo.
+echo ============================================================
+echo  CLOUD AI VIDEO GENERATOR - SORA 2 + VEO 3.1
+echo  Theme: NATIVE AMERICAN / WESTERN (Deep Chief Voices)
+echo ============================================================
+echo.
+echo  OpenAI Sora 2 Features:
+echo    - Text-to-video generation (up to 20 seconds)
+echo    - Image-to-video animation
+echo    - Video extension/continuation
+echo    - Native audio generation
+echo.
+echo  Google Veo 3.1 Features:
+echo    - Reference image guidance (up to 3 images)
+echo    - Scene extension for longer videos (1+ minutes)
+echo    - First/last frame control
+echo    - Character consistency across shots
+echo.
+echo  Options:
+echo    1. Generate video with Sora 2
+echo    2. Generate video with Veo 3.1
+echo    3. Extend existing video
+echo    4. Create with reference images
+echo    5. Generate transition between frames
+echo.
+set /p cloud_choice="Enter choice (1-5): "
+
+if "%cloud_choice%"=="1" (
+    set /p scene_prompt="Describe the scene: "
+    python -c "import asyncio; from cloud_ai_features import SoraVideoGenerator; asyncio.run(SoraVideoGenerator().generate_video('%scene_prompt%'))"
+)
+if "%cloud_choice%"=="2" (
+    set /p scene_prompt="Describe the scene: "
+    python -c "import asyncio; from cloud_ai_features import VeoVideoGenerator; asyncio.run(VeoVideoGenerator().generate_video('%scene_prompt%'))"
+)
+if "%cloud_choice%"=="3" (
+    set /p vid_path="Path to video to extend: "
+    set /p cont_prompt="Describe the continuation: "
+    python -c "import asyncio; from cloud_ai_features import VeoVideoGenerator; asyncio.run(VeoVideoGenerator().extend_scene('%vid_path%', '%cont_prompt%'))"
+)
+if "%cloud_choice%"=="4" (
+    set /p ref_images="Reference image paths (comma separated): "
+    set /p scene_prompt="Describe the scene: "
+    python -c "import asyncio; from cloud_ai_features import VeoVideoGenerator; asyncio.run(VeoVideoGenerator().generate_with_ingredients('%scene_prompt%', '%ref_images%'.split(',')))"
+)
+if "%cloud_choice%"=="5" (
+    set /p first_frame="Path to first frame: "
+    set /p last_frame="Path to last frame: "
+    set /p trans_prompt="Describe the transition: "
+    python -c "import asyncio; from cloud_ai_features import VeoVideoGenerator; asyncio.run(VeoVideoGenerator().generate_transition('%first_frame%', '%last_frame%', '%trans_prompt%'))"
+)
+
+echo.
+pause
+goto end
+
+:tribal_voice
+echo.
+echo ============================================================
+echo  TRIBAL VOICE STUDIO - NATIVE AMERICAN NARRATION
+echo  Authentic Chief/Elder Voices with Tribal Accents
+echo ============================================================
+echo.
+echo  Voice Profiles Available:
+echo    CHIEFS/ELDERS:
+echo      1. Chief Elder     - Deep baritone, slow cadence
+echo      2. Medicine Man    - Mystical, reverent tone
+echo      3. War Chief       - Strong, commanding
+echo      4. Tribal Elder    - Wise, measured speech
+echo.
+echo    WARRIORS:
+echo      5. Apache Warrior  - Fierce, determined
+echo      6. Sioux Brave     - Proud, dignified
+echo      7. Comanche Scout  - Quiet, observant
+echo.
+echo    STORYTELLERS:
+echo      8. Cherokee Storyteller - Warm, engaging
+echo      9. Navajo Narrator     - Rhythmic, poetic
+echo     10. Lakota Historian    - Reverent, historical
+echo.
+echo    FEMALE VOICES:
+echo     11. Wise Grandmother    - Gentle, knowing
+echo     12. Medicine Woman      - Spiritual, calming
+echo.
+set /p voice_choice="Select voice profile (1-12): "
+set /p tribe_choice="Select tribe (cherokee/sioux/apache/navajo/lakota/comanche): "
+set /p story_text="Enter text to narrate (or 'demo' for example): "
+
+if "%story_text%"=="demo" set story_text=Long ago, before the white man came to these lands, our people lived in harmony with the mountains and rivers. The elders would gather around the sacred fire to share the wisdom of our ancestors.
+
+python -c "
+import asyncio
+from cloud_ai_features import TribalVoiceSynthesizer, TribalVoiceConfig, VoiceProfile
+
+profiles = {
+    '1': VoiceProfile.CHIEF_ELDER, '2': VoiceProfile.MEDICINE_MAN,
+    '3': VoiceProfile.WAR_CHIEF, '4': VoiceProfile.TRIBAL_ELDER,
+    '5': VoiceProfile.APACHE_WARRIOR, '6': VoiceProfile.SIOUX_BRAVE,
+    '7': VoiceProfile.COMANCHE_SCOUT, '8': VoiceProfile.CHEROKEE_STORYTELLER,
+    '9': VoiceProfile.NAVAJO_NARRATOR, '10': VoiceProfile.LAKOTA_HISTORIAN,
+    '11': VoiceProfile.WISE_GRANDMOTHER, '12': VoiceProfile.MEDICINE_WOMAN
+}
+
+config = TribalVoiceConfig(
+    profile=profiles.get('%voice_choice%', VoiceProfile.CHIEF_ELDER),
+    tribe='%tribe_choice%',
+    dialect_strength=0.7,
+    speech_pace=0.85,
+    broken_english_level=0.4
+)
+
+synth = TribalVoiceSynthesizer()
+result = asyncio.run(synth.synthesize('%story_text%', config, 'G:/output/audio/tribal_narration.mp3'))
+print(f'Audio saved to: {result}')
+"
+
+echo.
+pause
+goto end
+
+:realtime_voice
+echo.
+echo ============================================================
+echo  REALTIME VOICE SESSION - LIVE STORYTELLING
+echo  Interactive AI Storytelling with Tribal Elder
+echo ============================================================
+echo.
+echo  Start a live voice session with a tribal elder AI.
+echo  You can speak and the elder will respond in real-time.
+echo.
+echo  Requirements:
+echo    - Microphone connected
+echo    - OpenAI API key with Realtime API access
+echo.
+echo  Select tribal elder to converse with:
+echo    1. Cherokee Elder
+echo    2. Sioux Elder  
+echo    3. Apache Elder
+echo    4. Navajo Elder
+echo.
+set /p elder_choice="Select elder (1-4): "
+
+echo.
+echo  Starting realtime session...
+echo  Press Ctrl+C to end the session.
+echo.
+
+python -c "
+import asyncio
+from cloud_ai_features import RealtimeVoiceSession, TribalVoiceConfig, VoiceProfile
+
+tribes = {'1': 'Cherokee', '2': 'Sioux', '3': 'Apache', '4': 'Navajo'}
+tribe = tribes.get('%elder_choice%', 'Cherokee')
+
+config = TribalVoiceConfig(
+    profile=VoiceProfile.TRIBAL_ELDER,
+    tribe=tribe.lower()
+)
+
+async def main():
+    session = RealtimeVoiceSession()
+    await session.start_session(config)
+    print(f'Connected to {tribe} Elder. Speak to begin...')
+    # Session runs until Ctrl+C
+    try:
+        while True:
+            await asyncio.sleep(1)
+    except KeyboardInterrupt:
+        await session.close()
+        print('Session ended.')
+
+asyncio.run(main())
+"
 
 echo.
 pause
